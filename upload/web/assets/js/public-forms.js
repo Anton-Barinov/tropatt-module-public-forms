@@ -515,7 +515,29 @@
       }
       $('publicFormDescription').textContent = String(form.description || '');
       $('publicFormDescription').hidden = !form.description;
-      $('publicFormConsentLabel').textContent = String(form.consent_text || 'Я согласен на обработку персональных данных.');
+      (function renderConsentText(targetEl, rawText) {
+        if (!targetEl) return;
+        targetEl.textContent = "";
+        const text = String(rawText || "Я согласен на обработку персональных данных.");
+        const linkRe = /<a\s+[^>]*href=(["'])((?:https?:\/\/)[^"'\s<>]+)\1[^>]*>([\s\S]*?)<\/a>/gi;
+        let lastIdx = 0;
+        let match;
+        while ((match = linkRe.exec(text)) !== null) {
+          if (match.index > lastIdx) {
+            targetEl.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+          }
+          const a = document.createElement("a");
+          a.href = match[2];
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = match[3] || match[2];
+          targetEl.appendChild(a);
+          lastIdx = linkRe.lastIndex;
+        }
+        if (lastIdx < text.length) {
+          targetEl.appendChild(document.createTextNode(text.slice(lastIdx)));
+        }
+      })($('publicFormConsentLabel'), form.consent_text);
       const fieldsRoot = $('publicFormFields');
       const allowedTypes = ['text', 'email', 'tel', 'number', 'date', 'url', 'textarea'];
       (Array.isArray(form.fields_schema) ? form.fields_schema : []).forEach(field => {
