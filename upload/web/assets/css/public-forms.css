@@ -56,9 +56,10 @@
 .pform-dialog::backdrop { background: rgb(14 28 25 / 48%); backdrop-filter: blur(2px); }
 .pform-editor-form { max-height: inherit; overflow-y: auto; padding: clamp(1rem, 3vw, 1.5rem); }
 .pform-dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; }
-.pform-dialog-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1.5rem; }
+.pform-dialog-actions { display: flex; justify-content: flex-end; gap: .75rem; margin-top: 1.5rem; }
 .pform-fields { display: grid; gap: .75rem; }
-.pform-field-row { display: grid; grid-template-columns: minmax(110px, .8fr) minmax(150px, 1.2fr) minmax(130px, .8fr) auto auto; align-items: end; gap: .75rem; padding: .75rem; border: 1px solid var(--crm-border, #dce7e3); border-radius: 12px; }
+.pform-field-row { display: grid; grid-template-columns: minmax(110px, .85fr) minmax(150px, 1.15fr) minmax(175px, 1fr) auto auto; align-items: end; gap: .75rem; padding: .85rem; border: 1px solid var(--crm-border, #dce7e3); border-radius: 12px; }
+.pform-dialog .form-select { min-height: 40px; padding-top: .45rem; padding-bottom: .45rem; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pform-required-field { display: flex; align-items: center; gap: .4rem; padding-bottom: .6rem; white-space: nowrap; }
 .pform-row-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; }
 .pform-answer-list { display: grid; grid-template-columns: minmax(100px, .35fr) minmax(180px, 1fr); gap: .25rem .75rem; }
